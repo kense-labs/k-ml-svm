@@ -2,7 +2,7 @@ namespace ml_svm;
 
 import std;
 import math;
-import .internal.core;
+import .internal.ml_svm_core;
 
 struct SvmMargin {
     ok:          bool = false,
@@ -24,7 +24,7 @@ fn classify_margin(w: const f64[:], x: const f64[:], bias: f64, true_label: i64)
     if n < 1 || x.len != n || (true_label != -1 && true_label != 1) {
         return SvmMargin { ok: false, rc: 1, .. };
     }
-    let norm_w = core::vec_norm(w, n);
+    let norm_w = ml_svm_core::vec_norm(w, n);
     if norm_w <= 1.0e-12 {
         return SvmMargin { ok: false, rc: 2, .. };
     }
