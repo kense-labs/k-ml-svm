@@ -1,6 +1,6 @@
 package {
     name = "ml_svm"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1690 K 支持向量机 (科学计算与智能 / 传统机器学习)"

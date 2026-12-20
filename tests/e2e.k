@@ -12,5 +12,10 @@ fn main() {
     let bad = ml_svm::classify_margin(zw[..], x[..], 0.0, 1);
     assert(!bad.ok && bad.rc == 2);
     assert(ml_svm::svm_diagnostic(bad.rc) == "zero weight vector norm");
+
+    let b1 = ml_svm::classify_margin(w[..], x[..], 0.0, 0);
+    assert(!b1.ok && b1.rc == 1);
+    assert(ml_svm::svm_diagnostic(0) == "ok");
+    assert(ml_svm::svm_diagnostic(1) == "invalid feature dimensions or label not in {-1, +1}");
     print("E2E OK");
 }
