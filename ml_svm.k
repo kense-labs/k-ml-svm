@@ -13,13 +13,13 @@ struct SvmMargin {
     pred_label:  i64  = 0,
 }
 
-fn svm_diagnostic(rc: i64) -> const u8[:] {
+inline fn svm_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid feature dimensions or label not in {-1, +1}"; }
     return "zero weight vector norm";
 }
 
-fn classify_margin(w: const f64[:], x: const f64[:], bias: f64, true_label: i64) -> SvmMargin {
+inline fn classify_margin(w: const f64[:], x: const f64[:], bias: f64, true_label: i64) -> SvmMargin {
     let n = w.len;
     if n < 1 || x.len != n || (true_label != -1 && true_label != 1) {
         return SvmMargin { ok: false, rc: 1, .. };
